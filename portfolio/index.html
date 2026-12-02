@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Raibek’s AI portfolio. Explore Harassment Detection, the Almaty Seasons chatbot and a computer vision project that flags possible failures to yield at crosswalks.">
+  <title>Raibek | AI portfolio</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container navigation">
+      <a class="brand" href="#top" aria-label="Raibek, portfolio home"><img src="assets/mark.png" width="27" height="27" alt="">Raibek</a>
+      <span class="site-type">Personal portfolio</span>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#profiles">Profiles</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="container profile-layout">
+        <div class="intro">
+          <h1 id="name">Raibek</h1>
+          <p class="lead">I’m an AI student building vision systems and a city chatbot.</p>
+          <div class="intro-actions">
+            <a class="action" href="#projects">View my projects</a>
+            <a class="quiet-link" href="#about">About me</a>
+          </div>
+        </div>
+        <figure class="lead-frame">
+          <a class="frame-link" href="#pedestrian-yield" aria-label="Explore the pedestrian right-of-way project">
+            <img src="assets/crosswalk.webp" width="950" height="1071" fetchpriority="high" alt="A maroon van and a crossing pedestrian in an annotated street-camera frame.">
+          </a>
+          <figcaption><span>From the crosswalk detector</span><a href="#pedestrian-yield">View project</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 id="projects-title">Selected projects</h2>
+        <div class="project-index">
+          <a href="#harassment-detection">Harassment Detection</a>
+          <a href="#almaty-seasons">Almaty Seasons</a>
+          <a href="#pedestrian-yield">Failure to Yield to Pedestrians</a>
+        </div>
+
+        <article id="harassment-detection" class="project-row" aria-labelledby="pose-title">
+          <div class="project-copy">
+            <h3 id="pose-title">Harassment Detection</h3>
+            <p>I use body movement to flag clips that may show a hit or a kick. The <a href="#pose-estimation">pose overlay</a> makes it easier to inspect what the model picked up.</p>
+            <details>
+              <summary>How motion is flagged</summary>
+              <p>YOLO26m estimates 17 joints on each of up to two people. ST-GCN reads their movement across frames. A fast gesture can also trigger an alert, so the clip needs human review.</p>
+            </details>
+          </div>
+          <fieldset id="pose-estimation" class="pose-preview">
+            <legend class="visually-hidden">Compare the frame and the pose estimate</legend>
+            <div class="frame">
+              <img class="camera" src="assets/pose-input.webp" width="1060" height="596" loading="lazy" alt="Two people in a synthetic evaluation scene, shown without annotations.">
+              <img class="joints" src="assets/pose-output.webp" width="1060" height="596" loading="lazy" alt="The model adds a box around each person and connects the estimated joints in orange and blue.">
+            </div>
+            <div class="figure-controls">
+              <span>Pose tracking on a synthetic frame</span>
+              <div class="view-choice">
+                <label><input type="radio" name="pose-view" value="camera"><span>Input frame</span></label>
+                <label><input type="radio" name="pose-view" value="joints" checked><span>Model output</span></label>
+              </div>
+            </div>
+          </fieldset>
+        </article>
+
+        <article id="almaty-seasons" class="project-row" aria-labelledby="almaty-title">
+          <div class="project-copy">
+            <h3 id="almaty-title">Almaty Seasons</h3>
+            <p>A chatbot for Almaty residents. In one conversation it prepares an appeal for review. In the other it asks a passenger to confirm a taxi route before calculating the fare.</p>
+            <details>
+              <summary>How requests are routed</summary>
+              <p>LangGraph keeps track of the conversation. A search in Qdrant finds relevant topics, and routing rules in PostgreSQL narrow down the recipient. The resident confirms the draft before submission.</p>
+            </details>
+          </div>
+          <div class="chat-pair" role="group" aria-label="Almaty Seasons screenshots">
+            <button class="snapshot" type="button" popovertarget="appeal-image" aria-label="Enlarge the city appeal screenshot">
+              <img src="assets/almaty-appeal.webp" width="588" height="980" loading="lazy" alt="Almaty Seasons identifies the Almaty prosecutor’s office, asks for a location and prepares a draft appeal in Russian.">
+              <span class="snapshot-caption"><span>City appeal</span><span class="enlarge">Enlarge</span></span>
+            </button>
+            <button class="snapshot taxi" type="button" popovertarget="taxi-image" aria-label="Enlarge the taxi route screenshot">
+              <img src="assets/almaty-taxi.webp" width="588" height="1024" loading="lazy" alt="Almaty Seasons shows the pickup and destination and offers to calculate a fare or change the route.">
+              <span class="snapshot-caption"><span>Taxi route</span><span class="enlarge">Enlarge</span></span>
+            </button>
+          </div>
+        </article>
+
+        <article id="pedestrian-yield" class="project-row" aria-labelledby="crossing-title">
+          <div class="project-copy">
+            <h3 id="crossing-title">Failure to Yield to Pedestrians</h3>
+            <p>A roadside camera watches a marked crossing. In this frame the detector flags the maroon van while a pedestrian is on the crosswalk.</p>
+            <details>
+              <summary>Read the camera overlay</summary>
+              <p>The cyan outline follows the crosswalk. The green box marks the pedestrian and the red box marks the vehicle flagged for review.</p>
+            </details>
+          </div>
+          <button class="snapshot road" type="button" popovertarget="crossing-image" aria-label="Enlarge the annotated crosswalk frame">
+            <img src="assets/crosswalk.webp" width="950" height="1071" loading="lazy" alt="A pedestrian in a green box walks across the striped crossing. A red box marks the maroon van.">
+            <span class="snapshot-caption"><span>Camera frame</span><span class="enlarge">Enlarge</span></span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="profile-notes" aria-label="Background and skills">
+      <div class="container notes-layout">
+        <div id="about">
+          <h2>About me</h2>
+          <p>I’m Raibek Kanatov, a computer vision engineer based in Almaty, Kazakhstan. I work at National Digital Syndicate and study Statistics and Data Science at SDU University, where I’m also an AI lab assistant.</p>
+          <p>I guided the development of a Unity tool that generates training footage for action recognition. For <a href="#almaty-seasons">Almaty Seasons</a>, I built the system that routes residents’ complaints to the right office and deployed a 27-billion-parameter Qwen model locally.</p>
+        </div>
+        <div id="skills">
+          <h2>Skills in use</h2>
+          <dl>
+            <div><dt>Computer vision</dt><dd>Python, OpenCV, YOLO pose estimation</dd></div>
+            <div><dt>Motion analysis</dt><dd>PyTorch, ST-GCN, joint tracking</dd></div>
+            <div><dt>Conversational AI</dt><dd>LangGraph, Qdrant, PostgreSQL</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="profiles">
+    <div class="container">
+      <div class="profile-links">
+        <h2>Profiles</h2>
+        <ul aria-label="Raibek’s professional profiles">
+          <li><a href="https://www.linkedin.com/in/raibek/">LinkedIn</a></li>
+          <li><a href="https://github.com/Raibek885">GitHub</a></li>
+          <li><a href="https://gitlab.com/raibekkanatov2008">GitLab</a></li>
+        </ul>
+      </div>
+      <div class="footer-line"><span>Raibek <span class="footer-field">/ AI portfolio</span></span><a href="#top">Back to top</a></div>
+    </div>
+  </footer>
+  <div class="image-viewer" id="appeal-image" popover role="dialog" aria-labelledby="appeal-caption">
+    <div class="viewer-heading"><h3 id="appeal-caption">Almaty Seasons / City appeal</h3><button type="button" popovertarget="appeal-image" popovertargetaction="hide" autofocus>Close</button></div>
+    <img src="assets/almaty-appeal.webp" width="588" height="980" loading="lazy" alt="The assistant asks for a service address and drafts the resident’s appeal for review, in Russian.">
+  </div>
+  <div class="image-viewer" id="taxi-image" popover role="dialog" aria-labelledby="taxi-caption">
+    <div class="viewer-heading"><h3 id="taxi-caption">Almaty Seasons / Taxi route</h3><button type="button" popovertarget="taxi-image" popovertargetaction="hide" autofocus>Close</button></div>
+    <img src="assets/almaty-taxi.webp" width="588" height="1024" loading="lazy" alt="The assistant lets the passenger review a pickup and destination, calculate a fare, change the route or cancel.">
+  </div>
+  <div class="image-viewer" id="crossing-image" popover role="dialog" aria-labelledby="frame-caption">
+    <div class="viewer-heading"><h3 id="frame-caption">Full crosswalk frame</h3><button type="button" popovertarget="crossing-image" popovertargetaction="hide" autofocus>Close</button></div>
+    <img src="assets/crosswalk.webp" width="950" height="1071" loading="lazy" alt="Full street-camera frame showing the marked van, pedestrian, crosswalk and surrounding traffic.">
+  </div>
+</body>
+</html>
